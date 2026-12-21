@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNPSC AE / CESE EEE — PYQ Study Hub (2016–2026)</title>
+  <meta name="description" content="Interactive TNPSC AE/CESE Electrical & Electronics Engineering previous-year questions (2016–2026) with Tamil explanations, formulas, repeated concepts, score tracking, and PYQ importer." />
+
+  <!-- Fonts: Inter + Noto Sans Tamil + JetBrains Mono (graceful offline fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/runiga" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math rendering (falls back gracefully if offline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-wish-banner no-print" role="banner"><span class="wish-text">ALL THE BEST AMMU!</span><span class="wish-emoji">🥹🧿💙</span></div>
+  <!-- Mandatory Login / Sign-Up Gate -->
+  <section class="auth-gate" id="authGate" aria-label="Sign in required">
+    <div class="auth-layout">
+      <div class="auth-showcase">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">⚡</div>
+          <div>
+            <div class="auth-brand-title">TNPSC EEE Study Hub</div>
+            <div class="auth-brand-sub">AE / CESE / CTSE · Code 400 · 2016–2026</div>
+          </div>
+        </div>
+        <h1 class="auth-headline">Sign in to save your scores, notes &amp; exam streak.</h1>
+        <p class="auth-desc tamil">உங்கள் மதிப்பெண்கள், குறிப்புகள், கடினமான கேள்விகள் மற்றும் தினசரி பயிற்சி முன்னேற்றம் உங்கள் கணக்கில் பாதுகாப்பாக சேமிக்கப்படும்.</p>
+        <ul class="auth-features">
+          <li><span>📚</span> 344 verified EE &amp; GS PYQs (incl. complete 200/200 TNEB 2026 paper)</li>
+          <li><span>📅</span> Year-by-year full papers &amp; interactive Topic × Year heatmap matrix</li>
+          <li><span>📝</span> Full <strong>English + தமிழ்</strong> questions, options &amp; explanations (switchable EN+த / EN / த)</li>
+          <li><span>💾</span> 28 tracked repeated concepts, focus/mastery tracking &amp; JSON backup</li>
+        </ul>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <div class="auth-mobile-brand">
+              <div class="brand-mark" aria-hidden="true">⚡</div>
+              <div>
+                <div class="brand-title">TNPSC EEE Hub</div>
+                <div class="brand-sub">Login Required · Save Progress</div>
+              </div>
+            </div>
+            <button class="icon-btn" id="authThemeBtn" type="button" aria-label="Toggle theme" title="Toggle Dark/Light Theme">🌙</button>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="authTabLogin" type="button" role="tab" aria-selected="true">Sign In</button>
+            <button class="auth-tab" id="authTabRegister" type="button" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <div class="auth-error" id="authError" hidden></div>
+          <div class="auth-info" id="authInfo" hidden></div>
+
+          <!-- Sign In Form -->
+          <form id="loginForm" class="auth-form" autocomplete="on">
+            <div class="form-field">
+              <label for="loginEmail">Email or Username</label>
+              <input id="loginEmail" class="input" type="text" placeholder="e.g., siva@example.com or siva" autocomplete="username" required />
+            </div>
+            <div class="form-field">
+              <label for="loginPassword">Password</label>
+              <div class="pw-wrap">
+                <input id="loginPassword" class="input" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button class="pw-toggle" type="button" data-toggle-pw="loginPassword" aria-label="Show password">👁</button>
+              </div>
+            </div>
+            <label class="auth-check">
+              <input id="loginRemember" type="checkbox" checked />
+              <span>Keep me signed in on this device</span>
+            </label>
+            <button class="btn lg auth-submit" type="submit">Sign In &amp; Continue →</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form" autocomplete="on" hidden>
+            <div class="form-field">
+              <label for="regName">Full Name</label>
+              <input id="regName" class="input" type="text" placeholder="e.g., Siva Arumugam" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="regEmail">Email or Username</label>
+              <input id="regEmail" class="input" type="text" placeholder="e.g., siva@example.com or siva" autocomplete="username" required />
+            </div>
+            <div class="form-field">
+              <label for="regPassword">Create Password</label>
+              <div class="pw-wrap">
+                <input id="regPassword" class="input" type="password" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required />
+                <button class="pw-toggle" type="button" data-toggle-pw="regPassword" aria-label="Show password">👁</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="regConfirm">Confirm Password</label>
+              <input id="regConfirm" class="input" type="password" placeholder="Re-enter password" minlength="6" autocomplete="new-password" required />
+            </div>
+            <label class="auth-check">
+              <input id="regRemember" type="checkbox" checked />
+              <span>Keep me signed in on this device</span>
+            </label>
+            <button class="btn lg auth-submit" type="submit">Create Account &amp; Start →</button>
+          </form>
+
+          <div id="savedAccountsWrap" class="saved-accounts" hidden></div>
+
+          <div class="auth-note">
+            🔒 Progress is saved privately per account in this browser. Use <strong>Backup</strong> anytime to export/move your data between phone and PC.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <div class="brand-title">TNPSC EEE Hub</div>
+          <div class="brand-sub">AE / CESE · PYQ 2016–2026</div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="sidebar-goal" id="sidebarGoalCard">
+        <div class="goal-header">
+          <span>Daily Goal</span>
+          <strong id="goalProgressText">0 / 15</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="goalProgressFill" style="width:0%"></div></div>
+        <div class="goal-meta">
+          <span id="streakBadge">🔥 0 day streak</span>
+          <button class="link-btn" id="editGoalBtn" type="button">Edit</button>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon">🏠</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="syllabus" type="button">
+          <span class="nav-icon">📋</span><span>Syllabus &amp; Gap</span>
+          <span class="nav-pill" id="navSyllabusPct">0%</span>
+        </button>
+        <button class="nav-item" data-view="byyear" type="button">
+          <span class="nav-icon">📅</span><span>By Year (Papers)</span>
+        </button>
+        <button class="nav-item" data-view="allqa" type="button">
+          <span class="nav-icon">📖</span><span>All Q &amp; A Bank</span>
+          <span class="nav-pill" id="navAllQaCount">0</span>
+        </button>
+        <button class="nav-item" data-view="subtopicqa" type="button">
+          <span class="nav-icon">📌</span><span>Subtopic Q &amp; A</span>
+          <span class="nav-pill" id="navSubQaCount">0</span>
+        </button>
+        <button class="nav-item" data-view="authors" type="button">
+          <span class="nav-icon">✍️</span><span>Author Wise</span>
+          <span class="nav-pill" id="navAuthorsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="analytics" type="button">
+          <span class="nav-icon">📊</span><span>Topic × Year Matrix</span>
+        </button>
+        <button class="nav-item" data-view="topics" type="button">
+          <span class="nav-icon">📚</span><span>Topics &amp; Practice</span>
+          <span class="nav-pill" id="navTotalCount">0</span>
+        </button>
+        <button class="nav-item" data-view="concepts" type="button">
+          <span class="nav-icon">🔁</span><span>Repeated Concepts</span>
+        </button>
+        <button class="nav-item" data-view="formulas" type="button">
+          <span class="nav-icon">∑</span><span>Formulas &amp; Recall</span>
+        </button>
+        <button class="nav-item" data-view="review" type="button">
+          <span class="nav-icon">🔖</span><span>Revision &amp; Mock</span>
+          <span class="nav-pill amber" id="navDifficultCount">0</span>
+        </button>
+        <button class="nav-item" data-view="manage" type="button">
+          <span class="nav-icon">➕</span><span>Add / Import PYQs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebarUserCard">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-email" id="userEmail">user@local</div>
+          </div>
+          <button class="icon-btn sm-icon" id="accountMenuBtn" type="button" title="Account & Backup">⚙</button>
+        </div>
+        <div class="footer-actions">
+          <button class="ghost-btn sm" id="themeToggleBtn" type="button" title="Toggle Dark/Light Theme">
+            <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+          </button>
+          <button class="ghost-btn sm" id="backupBtn" type="button" title="Export or Import Progress">
+            💾 Backup
+          </button>
+          <button class="danger-btn sm" id="logoutBtn" type="button" title="Sign Out">
+            ⏻
+          </button>
+        </div>
+        <div class="sidebar-note">English MCQs · தமிழ் விளக்கம்</div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Mobile / Context Header -->
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuOpenBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-stats">
+          <div class="lang-switch" id="topLangSwitch" role="group" aria-label="Question language">
+            <button class="lang-btn active" data-lang="both" type="button" title="Show English & Tamil together">EN+த</button>
+            <button class="lang-btn" data-lang="en" type="button" title="English only">EN</button>
+            <button class="lang-btn" data-lang="ta" type="button" title="தமிழ் மட்டும்">த</button>
+          </div>
+          <span class="saved-pill hide-xs" id="savedStatusPill" title="Progress auto-saved to your account">✓ Saved</span>
+          <span class="mini-stat hide-xs" title="Overall Accuracy">✅ <strong id="topAccuracy">0%</strong></span>
+          <span class="mini-stat hide-xs" title="Attempted Questions">📝 <strong id="topAttempted">0</strong></span>
+          <button class="icon-btn" id="mobileThemeBtn" aria-label="Toggle theme">🌙</button>
+          <button class="icon-btn" id="mobileAccountBtn" aria-label="Account & Logout" title="Account & Logout">👤</button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="main-content" id="mainContent">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bnav-item active" data-view="dashboard" type="button">
+        <span>🏠</span><small>Home</small>
+      </button>
+      <button class="bnav-item" data-view="byyear" type="button">
+        <span>📅</span><small>By Year</small>
+      </button>
+      <button class="bnav-item" data-view="analytics" type="button">
+        <span>📊</span><small>Matrix</small>
+      </button>
+      <button class="bnav-item" data-view="topics" type="button">
+        <span>📚</span><small>Practice</small>
+      </button>
+      <button class="bnav-item" data-view="formulas" type="button">
+        <span>∑</span><small>Formulas</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (file:// friendly, zero build step) -->
+  <script src="js/schema.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/questions_2026_rest.js"></script>
+  <script src="js/gs_questions.js"></script>
+  <script src="js/translations_ta.js"></script>
+  <script src="js/authors.js"></script>
+  <script src="js/syllabus.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
